@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            .tabzy-wrapper {
+                position: relative;
+            }
+
+            .tabzy-tabs {
+                list-style: none;
+                display: flex;
+                gap: 30px;
+                margin: 20px 0;
+                border-bottom: 2px solid #e0e0e0;
+            }
+
+            .tabzy-tabs a {
+                text-decoration: none;
+                color: #555;
+                padding: 10px 20px;
+                display: block;
+                transition: color 0.3s ease;
+            }
+
+            .tabzy-tabs a:hover {
+                color: #1ca595;
+            }
+
+            .active-line {
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                height: 2px;
+                background: #1ca595;
+                transition: transform 0.3s ease, width 0.3s ease;
+            }
+
+            .tabzy-panel {
+                padding: 25px;
+                border: 1px solid #e0e0e0;
+                border-radius: 8px;
+                background: #fafafa;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="tabzy-wrapper">
+            <ul id="sliding-tabs" class="tabzy-tabs">
+                <li><a href="#slide1">Home</a></li>
+                <li><a href="#slide2">About</a></li>
+                <li><a href="#slide3">Services</a></li>
+                <li><a href="#slide4">Portfolio</a></li>
+            </ul>
+            <div class="active-line"></div>
+        </div>
+        <div id="slide1" class="tabzy-panel">Welcome to the Home tab!</div>
+        <div id="slide2" class="tabzy-panel" hidden>About us and our mission.</div>
+        <div id="slide3" class="tabzy-panel" hidden>Our services in detail.</div>
+        <div id="slide4" class="tabzy-panel" hidden>Check out our portfolio.</div>
+
+        <script src="./src/tabzy.js"></script>
+
+        <script>
+            const tabs = new Tabzy("#sliding-tabs", {
+                onChange: updateActiveLine,
+            });
+            function updateActiveLine() {
+                const activeTab = tabs.currentTab;
+                const activeLine = tabs.container.nextElementSibling;
+
+                activeLine.style.width = `${activeTab.offsetWidth}px`;
+                activeLine.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+            }
+
+            updateActiveLine();
+        </script>
+    </body>
+</html>
